@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌸 Amina's Birthday – Access Granted</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff5f7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            transition: background 0.8s ease;
+            cursor: default;
+            overflow-x: hidden;
+        }
+
+        /* Floating Music Toggle */
+        #musicToggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ffffff;
+            border: 2px solid #ffb6c1;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d6336c;
+            box-shadow: 0 0 25px rgba(255, 182, 193, 0.3);
+            transition: 0.2s;
+            user-select: none;
+        }
+        #musicToggle:hover {
+            transform: scale(1.1);
+            background: #ffeef2;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 40px;
+            border: 2px solid #ffb6c1;
+            box-shadow: 0 8px 40px rgba(255, 182, 193, 0.2);
+            text-align: center;
+            max-width: 680px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            color: #d6336c;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .flag-badge {
+            font-size: 2.2rem;
+            margin-bottom: 2px;
+        }
+
+        .error-code {
+            font-size: 2.8rem;
+            color: #ff85a2;
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(255, 133, 162, 0.3);
+        }
+
+        .sub-text {
+            color: #6c4a5a;
+            margin: 12px 0;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            color: #d6336c;
+            background: #ffeef2;
+            padding: 3px 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            border: 1px solid #ffb6c1;
+        }
+
+        .desi-tease {
+            background: #fff0f3;
+            padding: 6px 18px;
+            border-radius: 40px;
+            color: #b34a6a;
+            border: 1px dashed #ffb6c1;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin: 6px 0 12px 0;
+        }
+
+        /* Countdown Timer */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0 10px 0;
+            flex-wrap: wrap;
+        }
+        .time-box {
+            background: #fff5f7;
+            padding: 8px 14px;
+            border-radius: 18px;
+            border: 1px solid #ffb6c1;
+            min-width: 70px;
+        }
+        .time-box span {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d6336c;
+            line-height: 1.2;
+        }
+        .time-box label {
+            font-size: 0.7rem;
+            color: #b38a9a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #birthdayBtn {
+            background: #ffb6c1;
+            color: #5c2e3a;
+            border: none;
+            padding: 16px 44px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            margin-top: 15px;
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 #d4899a;
+            position: relative;
+            display: inline-block;
+        }
+        #birthdayBtn:active {
+            transform: translateY(5px);
+            box-shadow: none;
+        }
+
+        /* Victory screen */
+        #victory {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        #victory h2 {
+            color: #d6336c;
+            font-size: 2.4rem;
+            text-shadow: 0 0 30px rgba(214, 51, 108, 0.15);
+        }
+        .roast-box {
+            background: #fff0f3;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: #b34a6a;
+            border: 1px dashed #ffb6c1;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* Typing effect container */
+        .heart-message {
+            background: #fff5f7;
+            padding: 20px 25px;
+            border-radius: 24px;
+            border-left: 6px solid #ffb6c1;
+            border-right: 6px solid #ffb6c1;
+            color: #4a3540;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            max-width: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 140px;
+            text-align: left;
+            margin: 10px 0;
+            width: 100%;
+        }
+        .heart-message .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1.2rem;
+            background: #ff85a2;
+            animation: blink 0.8s infinite;
+            vertical-align: text-bottom;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Candle Section */
+        #candleSection {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
+        }
+        #candle {
+            position: relative;
+            width: 40px;
+            height: 80px;
+            background: linear-gradient(to right, #ffe4e9, #ffd6de);
+            border-radius: 10px 10px 6px 6px;
+            box-shadow: inset -4px 0 8px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #flame {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 30px;
+            background: radial-gradient(circle at 30% 30%, #ffd4a0, #ff8a8a);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 30px #ff8a8aaa, 0 0 60px #ff6b6b66;
+            transition: 0.2s;
+            animation: flicker 0.15s infinite alternate;
+            cursor: pointer;
+        }
+        #flame.hidden {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+            box-shadow: none;
+        }
+        @keyframes flicker {
+            0% {
+                transform: translateX(-50%) scale(1) rotate(-2deg);
+            }
+            100% {
+                transform: translateX(-50%) scale(1.1) rotate(2deg);
+            }
+        }
+        #candleLabel {
+            color: #b38a9a;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        #smoke {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            opacity: 0;
+            transition: 0.5s;
+            pointer-events: none;
+        }
+        #smoke.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-20px);
+        }
+        .footer-note {
+            margin-top: 15px;
+            color: #b38a9a;
+            font-size: 0.8rem;
+            border-top: 1px solid #ffd6de;
+            padding-top: 15px;
+            width: 100%;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Mouse Sparkles layer */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 9998;
+            mix-blend-mode: screen;
+            animation: fadeSparkle 0.8s ease-out forwards;
+        }
+        @keyframes fadeSparkle {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 1.8rem 1.2rem;
+            }
+            h1 {
+                font-size: 1.2rem;
+            }
+            .time-box {
+                min-width: 55px;
+                padding: 4px 8px;
+            }
+            .time-box span {
+                font-size: 1.4rem;
+            }
+            .heart-message {
+                font-size: 0.95rem;
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Music Toggle Button -->
+    <button id="musicToggle" title="Play Birthday Melody">🔇</button>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container" id="mainContainer">
+        <!-- INITIAL VIEW -->
+        <div id="initialView">
+            <div class="flag-badge">🌸✨</div>
+            <div class="error-code">⏳ COUNTDOWN INITIATED</div>
+            <h1>🎀 BIRTHDAY PERMISSION PENDING 🎀</h1>
+
+            <!-- Countdown Timer -->
+            <div id="countdown">
+                <div class="time-box"><span id="days">00</span><label>Days</label></div>
+                <div class="time-box"><span id="hours">00</span><label>Hrs</label></div>
+                <div class="time-box"><span id="minutes">00</span><label>Min</label></div>
+                <div class="time-box"><span id="seconds">00</span><label>Sec</label></div>
+            </div>
+
+            <p class="sub-text">
+                System scan detected that <span class="highlight" id="namePlaceholder">Amina</span>
+                is about to unlock a new level. <br />
+                <span style="color:#d6336c;">Access granted only after the timer hits zero… or if you catch the button!</span>
+            </p>
+            <div class="desi-tease">
+                🍛 Biryani warming · Chai brewing · Dua ready
+            </div>
+
+            <button id="birthdayBtn">🎂 Click to Bypass Time</button>
+            <div class="footer-note">Long‑distance debugging · Pakistan Standard Time</div>
+        </div>
+
+        <!-- VICTORY VIEW -->
+        <div id="victory">
+            <h2>✅ ACCESS GRANTED!</h2>
+            <div style="font-size:2.5rem;">🌸🎉</div>
+            <div class="roast-box" id="roastMessage"></div>
+
+            <!-- Typing message container -->
+            <div class="heart-message" id="messageDisplay">
+                <span id="typedText"></span><span class="cursor-blink" id="cursorBlink"></span>
+            </div>
+
+            <!-- Candle Mini-game -->
+            <div id="candleSection">
+                <div id="candle">
+                    <div id="flame"></div>
+                    <div id="smoke">💨</div>
+                </div>
+                <span id="candleLabel">✨ Click the flame to make a wish ✨</span>
+            </div>
+
+            <!-- ★ UPDATED: from your long-distance friend ★ -->
+            <p style="color:#6c4a5a; font-size:1rem; margin-top: 8px;">
+                From your <span style="color:#d6336c; font-weight:bold;">long‑distance friend</span> —
+                who coded this whole universe just for you.
+            </p>
+            <p style="color:#b38a9a; margin-top:8px; font-size:0.8rem;">
+                ✦ ✦ ✦ &nbsp; Made with Duas, Love & Code &nbsp; ✦ ✦ ✦
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ====================== CONFIGURATION ======================
+        const FRIEND_NAME = "Amina Shehzadi";
+        const BIRTH_YEAR = 2004;
+        const TARGET_DATE = new Date(2026, 6, 16, 0, 0, 0); // July 16, 2026 00:00:00
+        const INSIDE_JOKE = "🌸 Debugging: Found 1 error — you're too kind for this dunya.";
+        // ==========================================================
+
+        // ----- DOM refs -----
+        const initialView = document.getElementById('initialView');
+        const victoryDiv = document.getElementById('victory');
+        const btn = document.getElementById('birthdayBtn');
+        const namePlaceholder = document.getElementById('namePlaceholder');
+        const roastMsg = document.getElementById('roastMessage');
+        const typedTextEl = document.getElementById('typedText');
+        const cursorBlink = document.getElementById('cursorBlink');
+        const candleSection = document.getElementById('candleSection');
+        const flame = document.getElementById('flame');
+        const smoke = document.getElementById('smoke');
+        const musicToggle = document.getElementById('musicToggle');
+
+        // Set name
+        namePlaceholder.textContent = FRIEND_NAME;
+
+        // Calculate age
+        const today = new Date();
+        let age = today.getFullYear() - BIRTH_YEAR;
+        const birthdayThisYear = new Date(today.getFullYear(), 6, 16);
+        if (today < birthdayThisYear) age--;
+        roastMsg.textContent = `🍛 ${INSIDE_JOKE}  |  Turning ${age} – that's ${age} seasons of legend.`;
+
+        // ----- 1. COUNTDOWN TIMER -----
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = TARGET_DATE.getTime() - now;
+            if (diff <= 0) {
+                document.querySelector('.error-code').textContent = '🎁 ACCESS READY';
+                document.getElementById('countdown').style.display = 'none';
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ----- 2. RUNAWAY BUTTON -----
+        let catchCount = 0;
+        const MAX_CATCHES = 5;
+
+        function moveButton() {
+            const container = document.getElementById('mainContainer');
+            const rect = container.getBoundingClientRect();
+            const bw = btn.offsetWidth || 160;
+            const bh = btn.offsetHeight || 54;
+            const pad = 20;
+            const maxX = rect.width - bw - pad;
+            const maxY = rect.height - bh - pad;
+            btn.style.position = 'absolute';
+            btn.style.left = Math.floor(Math.random() * Math.max(maxX, 10)) + pad + 'px';
+            btn.style.top = Math.floor(Math.random() * Math.max(maxY, 10)) + pad + 'px';
+        }
+
+        btn.addEventListener('mouseenter', function() {
+            if (catchCount < MAX_CATCHES) {
+                moveButton();
+                btn.textContent = `😏 Nope! (${MAX_CATCHES - catchCount} left)`;
+                btn.style.background = '#ffb6c1';
+                btn.style.color = '#5c2e3a';
+            }
+        });
+
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (catchCount < MAX_CATCHES) {
+                catchCount++;
+                if (catchCount >= MAX_CATCHES) {
+                    triggerVictory();
+                } else {
+                    btn.textContent = `🤭 Gotcha! ${catchCount}/${MAX_CATCHES}`;
+                    btn.style.background = '#ff85a2';
+                    btn.style.color = '#fff';
+                    moveButton();
+                    setTimeout(() => {
+                        if (catchCount < MAX_CATCHES) {
+                            btn.textContent = '🎂 Click to Verify Age';
+                            btn.style.background = '#ffb6c1';
+                            btn.style.color = '#5c2e3a';
+                        }
+                    }, 900);
+                }
+            }
+        });
+
+        // Mercy rule: double-click
+        btn.addEventListener('dblclick', function(e) {
+            e.preventDefault();
+            if (catchCount < MAX_CATCHES) {
+                catchCount = MAX_CATCHES;
+                triggerVictory();
+            }
+        });
+
+        // ----- 3. BEAUTIFUL TYPING EFFECT -----
+        const finalMessage =
+            `<span style="color:#d6336c; font-weight:bold;">Amina Shehzadi</span>, 🌙<br />
+            On your special day, I pray that Allah fills your life with endless <span style="color:#d6336c;">joy</span>, 
+            <span style="color:#d6336c;">success</span>, and <span style="color:#d6336c;">barakah</span>.<br />
+            Even though miles apart, your friendship is a gift I treasure every single day.<br />
+            May this year bring you closer to every dream your heart holds.<br />
+            <span style="font-size:1.2rem; color:#d6336c; font-weight:bold;">Happy ${21}st Birthday, my wonderful friend.</span> 💖`;
+
+        function typeMessage() {
+            typedTextEl.innerHTML = '';
+            cursorBlink.style.display = 'inline-block';
+            let index = 0;
+            const plainMsg =
+                `Amina Shehzadi, 🌙\nOn your special day, I pray that Allah fills your life with endless joy, success, and barakah.\nEven though miles apart, your friendship is a gift I treasure every single day.\nMay this year bring you closer to every dream your heart holds.\nHappy ${age}th Birthday, my wonderful friend. 💖`;
+
+            const chars = plainMsg.split('');
+            let currentText = '';
+            const interval = setInterval(() => {
+                if (index < chars.length) {
+                    currentText += chars[index];
+                    typedTextEl.textContent = currentText;
+                    index++;
+                    const container = document.querySelector('.heart-message');
+                    container.scrollTop = container.scrollHeight;
+                } else {
+                    clearInterval(interval);
+                    cursorBlink.style.display = 'none';
+                    typedTextEl.innerHTML = finalMessage;
+                    candleSection.style.display = 'flex';
+                    playBirthdayMelody();
+                    musicToggle.textContent = '🔊';
+                }
+            }, 45);
+        }
+
+        // ----- 4. 8-BIT BIRTHDAY MELODY -----
+        let audioCtx = null;
+        let isMusicPlaying = false;
+
+        function playBirthdayMelody() {
+            if (!audioCtx) {
+                audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            musicToggle.textContent = '🔊';
+
+            const notes = [
+                { freq: 261.63, duration: 0.3 }, { freq: 261.63, duration: 0.3 },
+                { freq: 293.66, duration: 0.6 }, { freq: 261.63, duration: 0.6 },
+                { freq: 349.23, duration: 0.6 }, { freq: 329.63, duration: 0.9 },
+                { freq: 261.63, duration: 0.3 }, { freq: 261.63, duration: 0.3 },
+                { freq: 293.66, duration: 0.6 }, { freq: 261.63, duration: 0.6 },
+                { freq: 392.00, duration: 0.6 }, { freq: 349.23, duration: 0.9 },
+                { freq: 261.63, duration: 0.3 }, { freq: 261.63, duration: 0.3 },
+                { freq: 523.25, duration: 0.6 }, { freq: 440.00, duration: 0.6 },
+                { freq: 349.23, duration: 0.6 }, { freq: 329.63, duration: 0.6 },
+                { freq: 293.66, duration: 0.9 }, { freq: 466.16, duration: 0.3 },
+                { freq: 466.16, duration: 0.3 }, { freq: 440.00, duration: 0.6 },
+                { freq: 349.23, duration: 0.6 }, { freq: 392.00, duration: 0.6 },
+                { freq: 349.23, duration: 0.9 }
+            ];
+
+            let time = audioCtx.currentTime;
+            notes.forEach(n => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'square';
+                osc.frequency.value = n.freq;
+                gain.gain.setValueAtTime(0.15, time);
+                gain.gain.exponentialRampToValueAtTime(0.001, time + n.duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(time);
+                osc.stop(time + n.duration);
+                time += n.duration + 0.05;
+            });
+
+            setTimeout(() => {
+                isMusicPlaying = false;
+            }, time - audioCtx.currentTime + 500);
+        }
+
+        musicToggle.addEventListener('click', function() {
+            if (!audioCtx) {
+                audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (isMusicPlaying) {
+                isMusicPlaying = false;
+                musicToggle.textContent = '🔇';
+                audioCtx.close();
+                audioCtx = null;
+                return;
+            }
+            playBirthdayMelody();
+        });
+
+        // ----- 5. CANDLE BLOWING -----
+        let candleBlown = false;
+        flame.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (candleBlown) return;
+            candleBlown = true;
+            flame.classList.add('hidden');
+            smoke.classList.add('show');
+            document.getElementById('candleLabel').textContent = '🌟 Wish granted! May all your duas come true. 🌟';
+            createSparkle(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, '#ff85a2', true);
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.5;
+                    createSparkle(x, y, '#ffb6c1', false);
+                }, i * 80);
+            }
+        });
+
+        // ----- 6. MOUSE SPARKLES (pink & gold) -----
+        function createSparkle(x, y, color, big = false) {
+            const el = document.createElement('div');
+            el.className = 'sparkle';
+            const size = big ? 18 : Math.random() * 10 + 4;
+            el.style.width = size + 'px';
+            el.style.height = size + 'px';
+            el.style.background = color || (Math.random() > 0.5 ? '#ffb6c1' : '#ffd1dc');
+            el.style.left = (x - size / 2) + 'px';
+            el.style.top = (y - size / 2) + 'px';
+            el.style.boxShadow = `0 0 ${size*2}px ${color || '#ffb6c1'}`;
+            const tx = (Math.random() - 0.5) * (big ? 120 : 60);
+            const ty = (Math.random() - 0.5) * (big ? 120 : 60) - 30;
+            el.style.setProperty('--tx', tx + 'px');
+            el.style.setProperty('--ty', ty + 'px');
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 900);
+        }
+
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.3) return;
+            const colors = ['#ffb6c1', '#ff85a2', '#ffd1dc', '#ff9eb5'];
+            createSparkle(e.clientX, e.clientY, colors[Math.floor(Math.random() * colors.length)], false);
+        });
+
+        document.addEventListener('touchmove', function(e) {
+            if (Math.random() > 0.4) return;
+            const touch = e.touches[0];
+            const colors = ['#ffb6c1', '#ff85a2', '#ffd1dc'];
+            createSparkle(touch.clientX, touch.clientY, colors[Math.floor(Math.random() * colors.length)], false);
+        }, { passive: true });
+
+        // ----- 7. TRIGGER VICTORY -----
+        function triggerVictory() {
+            initialView.style.display = 'none';
+            victoryDiv.style.display = 'flex';
+            document.body.style.background = '#fff0f5';
+            document.querySelector('.container').style.borderColor = '#ff85a2';
+            document.querySelector('.container').style.boxShadow = '0 8px 50px rgba(255, 133, 162, 0.25)';
+            startConfetti();
+            setTimeout(typeMessage, 400);
+        }
+
+        // ----- 8. CONFETTI (pink edition) -----
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, particles = [],
+            animId = null,
+            running = false;
+
+        function resize() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w;
+            canvas.height = h;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Part {
+            constructor() {
+                this.x = Math.random() * w;
+                this.y = Math.random() * h - h;
+                this.s = Math.random() * 9 + 4;
+                this.vy = Math.random() * 5 + 3;
+                this.vx = (Math.random() - 0.5) * 5;
+                this.color = `hsl(${340 + Math.random() * 30}, 80%, 70%)`; // pink range
+                this.rot = 0;
+                this.rv = (Math.random() - 0.5) * 0.12;
+            }
+            update() {
+                this.y += this.vy;
+                this.x += this.vx;
+                this.rot += this.rv;
+                if (this.y > h + 30) {
+                    this.y = -30;
+                    this.x = Math.random() * w;
+                    this.vy = Math.random() * 5 + 3;
+                    this.color = `hsl(${340 + Math.random() * 30}, 80%, 70%)`;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rot);
+                ctx.globalAlpha = 0.9;
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.s / 2, -this.s / 4, this.s, this.s / 2);
+                ctx.restore();
+            }
+        }
+
+        function startConfetti() {
+            if (running) return;
+            running = true;
+            particles = [];
+            for (let i = 0; i < 250; i++) {
+                const p = new Part();
+                p.y = Math.random() * h;
+                particles.push(p);
+            }
+            if (animId) cancelAnimationFrame(animId);
+            animate();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, w, h);
+            let alive = 0;
+            for (let p of particles) {
+                p.update();
+                p.draw();
+                if (p.y < h) alive++;
+            }
+            if (alive > 0 || running) animId = requestAnimationFrame(animate);
+        }
+
+        // Console tease
+        console.log(`🌸 Happy Birthday Amina! 🎂 (${age} years of greatness)`);
+        console.log('💻 Tip: Double-click the button to cheat the system!');
+    </script>
+</body>
+</html>
